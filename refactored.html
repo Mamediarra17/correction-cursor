@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Cards - Refactored</title>
+    <style>
+        /* Styles pour le composant Card */
+        .card {
+            width: 300px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card-price {
+            font-size: 18px;
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card-features {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .card-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card-features li:before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .card-features li:last-child {
+            border-bottom: none;
+        }
+
+        .card-button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .card-button:hover {
+            background: #0056b3;
+        }
+
+        /* Styles pour le conteneur des cartes */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Styles pour les variantes de cartes */
+        .card.featured {
+            border: 2px solid #007bff;
+            transform: scale(1.05);
+        }
+
+        .card.featured .card-title {
+            color: #007bff;
+        }
+
+        .card.premium .card-price {
+            color: #ffc107;
+        }
+
+        .card.basic .card-price {
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="pricing-container">
+        <!-- Carte de base -->
+        <div class="card basic">
+            <h2 class="card-title">Plan de base</h2>
+            <p class="card-price">9,99 $ /mois</p>
+            <ul class="card-features">
+                <li>1 Go de stockage</li>
+                <li>Support de base</li>
+                <li>Toutes les fonctionnalités principales</li>
+            </ul>
+            <button class="card-button">Démarrer l'essai</button>
+        </div>
+
+        <!-- Carte professionnelle -->
+        <div class="card featured">
+            <h2 class="card-title">Plan Professionnel</h2>
+            <p class="card-price">19,99 $ /mois</p>
+            <ul class="card-features">
+                <li>10 Go de stockage</li>
+                <li>Support prioritaire</li>
+                <li>Fonctionnalités avancées</li>
+                <li>Intégrations API</li>
+            </ul>
+            <button class="card-button">Choisir ce plan</button>
+        </div>
+
+        <!-- Carte premium -->
+        <div class="card premium">
+            <h2 class="card-title">Plan Premium</h2>
+            <p class="card-price">39,99 $ /mois</p>
+            <ul class="card-features">
+                <li>100 Go de stockage</li>
+                <li>Support 24/7</li>
+                <li>Toutes les fonctionnalités</li>
+                <li>Intégrations illimitées</li>
+                <li>Analytics avancées</li>
+            </ul>
+            <button class="card-button">Choisir Premium</button>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour créer une carte de prix réutilisable
+        function createPricingCard(title, price, features, buttonText, variant = '') {
+            const card = document.createElement('div');
+            card.className = `card ${variant}`;
+            
+            const featuresList = features.map(feature => `<li>${feature}</li>`).join('');
+            
+            card.innerHTML = `
+                <h2 class="card-title">${title}</h2>
+                <p class="card-price">${price}</p>
+                <ul class="card-features">
+                    ${featuresList}
+                </ul>
+                <button class="card-button">${buttonText}</button>
+            `;
+            
+            return card;
+        }
+
+        // Exemple d'utilisation du composant
+        function addCustomCard() {
+            const container = document.querySelector('.pricing-container');
+            const customCard = createPricingCard(
+                'Plan Entreprise',
+                '99,99 $ /mois',
+                [
+                    'Stockage illimité',
+                    'Support dédié',
+                    'Fonctionnalités personnalisées',
+                    'Intégrations sur mesure',
+                    'Formation incluse'
+                ],
+                'Nous contacter',
+                'premium'
+            );
+            
+            container.appendChild(customCard);
+        }
+
+        // Ajouter un gestionnaire d'événements pour les boutons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.card-button');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const cardTitle = this.closest('.card').querySelector('.card-title').textContent;
+                    alert(`Vous avez sélectionné le ${cardTitle}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
